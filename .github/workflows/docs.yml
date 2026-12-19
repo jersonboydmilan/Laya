@@ -45,7 +45,8 @@ jobs:
   deploy:
     name: docs (deploy)
     needs: build
-    if: github.event_name != 'pull_request'
+    # Pages is set up only on the upstream repository; copies skip the deploy.
+    if: github.event_name != 'pull_request' && github.repository == 'NandhaKishorM/laya'
     runs-on: ubuntu-latest
     permissions:
       pages: write
